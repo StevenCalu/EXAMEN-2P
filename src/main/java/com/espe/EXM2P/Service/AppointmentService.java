@@ -60,4 +60,25 @@ public class AppointmentService {
                         )
                 );
     }
+
+
+    public Flux<Appointment> getOnlyInvalidAppointments() {
+
+        return Flux.just(
+
+                        new Appointment("C01", "Steven", "", 0.0, List.of("steven@gmail.com")),
+                        new Appointment("C02", "Silvia", "General", 50.0, List.of()
+                        )
+
+                )
+
+                .filter(appointment ->
+                        appointment.getCostUsd() > 0 &&
+                                !appointment.getNotifyEmails().isEmpty()
+                )
+
+                .defaultIfEmpty(
+                        new Appointment("DEFAULT", "Sin citas", "GENERAL", 1.0, List.of("default@gmail.com"))
+                );
+    }
 }
